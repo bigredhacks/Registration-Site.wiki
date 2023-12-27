@@ -15,3 +15,5 @@ $ npm run emulate
 # Frontend Setup
 
 # Backend Setup
+
+# Running the Project
