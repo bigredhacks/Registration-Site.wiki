@@ -1,1 +1,1 @@
-Welcome to the Registration-Site wiki!
+# Welcome to the BRH Registration Site wiki!
