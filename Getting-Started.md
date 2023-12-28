@@ -25,7 +25,7 @@ $ npm run emulate:frontend
 $ npm run dev
 ```
 
-You can run the local firebase emulators for the backend using either of the following commands:
+You can run the local firebase emulators using either of the following commands:
 ```shell
 # From the root directory
 $ npm run emulate:backend
