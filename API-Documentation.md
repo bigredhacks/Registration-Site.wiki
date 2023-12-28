@@ -17,7 +17,7 @@ The backend endpoints for the BRH registration site uses the REST API best pract
 - If an error occurs, return a standard error code and `{error: <helpful error message>}` as the body of the response
     - Ex: return response code 404 if a resource is not found and something like `{error: <resource> with id <id> was not found }` for the body
 
-# API Documentation
+# Documentation
 
 ### Students
 
