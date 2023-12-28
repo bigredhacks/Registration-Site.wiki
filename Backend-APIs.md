@@ -19,8 +19,8 @@ The backend endpoints for the BRH registration site uses the REST API best pract
 
 # API Documentation
 
-## Students
+### Students
 
-## Teams
+### Teams
 
-## Admin
+### Admin
