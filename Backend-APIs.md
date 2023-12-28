@@ -1,12 +1,18 @@
 # API Guidelines
 
 The backend endpoints for the BRH registration site uses the REST API best practices found [here](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/). The general gist of the guidelines are as follows:
+
+### Data
 - The API should (almost) always accept and return JSON data. There are some exceptions such as submitting forms, but this should hold for the vast majority of cases.
+
+### Naming
 - Endpoint paths should be named after a plural noun that identifies the resource that is being accessed/manipulated 
     - Ex: endpoints that act on students (adding students, updating student data, reading student info, etc.) should fall under the `/students` endpoint
 - The action that a certain endpoint performs should be identified by the HTTP request method (POST, GET, PUT, DELETE). These methods map onto the CRUD methods Create, Read, Update, and Delete respectively 
     - Ex: to create a new student, a POST request should be sent to the `/students` endpoint
 - If an endpoint acts on a specific instance of a resource (e.g. a student with a particular email as its unique id), then the endpoint name should be `<resource>/:id`, where `:id` is a unique identifier for that resource. The main uses of this type of endpoint will be for updating (PUT) and deleting (DELETE) an instance of a resource.
     - You should call the `students/:email` endpoint to delete the student with email `:email` since a student's email should uniquely identify that student
+
+### Error Handling
 - If an error occurs, return a standard error code and `{error: <helpful error message>}` as the body of the response
     - Ex: return response code 404 if a resource is not found and something like `{error: <resource> with id <id> was not found }` for the body
