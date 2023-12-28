@@ -1,4 +1,8 @@
+
+
 # Quick Start
+
+This project requires Firebase. If you do not have `firebase tools` installed already, run `sudo npm i -g firebase-tools` then `firebase login` and log in to your firebase account.
 
 To get started immediately, running the following commands from the root of this repo will install all required packages and run the project locally:
 ```Shell
@@ -13,7 +17,7 @@ $ npm run emulate:backend
 ```
 
 # Secret Files
-Several files for this project contain sensitive information and therefore cannot be included in the public repository. To gain access to these files, please contact the current BRH software lead for this project (their name should be listed in the `README.md` file). Once received, these files should be placed in the appropriate directory as detailed below
+Several files for this project contain sensitive information and therefore cannot be included in the public repository. To gain access to these files, please contact the current BRH software lead (their name should be listed in the `README.md` file). Once received, these files should be placed in the appropriate directory as detailed below
 
 | Filename  | Purpose | Directory |
 | --------  | ------------- | -------- |
