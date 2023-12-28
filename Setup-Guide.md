@@ -2,7 +2,7 @@
 
 # Quick Start
 
-This project requires Firebase. If you do not have `firebase tools` installed already, run `sudo npm i -g firebase-tools` then `firebase login` and log in to your firebase account.
+This project requires Firebase to run properly. If you do not have `firebase tools` installed already, run `sudo npm i -g firebase-tools` and then `firebase login` to log into your firebase account.
 
 To get started immediately, running the following commands from the root of this repo will install all required packages and run the project locally:
 ```Shell
@@ -12,7 +12,7 @@ $ npm run install
 # runs frontend locally
 $ npm run emulate:frontend
 
-# runs backend locally
+# runs backend locally (do this in a separate shell)
 $ npm run emulate:backend
 ```
 
