@@ -12,7 +12,7 @@ $ npm run emulate:frontend
 $ npm run emulate:backend
 ```
 
-To get access to the live Firestore database, please contact the current BRH software lead for this project. They will send the `service-account.json` file that contains the configurations needed to access the live database. This file should be placed in the `backend/functions` folder and should NOT be shared publicly.
+To get access to the live Firestore database, please contact the current BRH software lead for this project (their name should be listed in the `README.md` file). They will send the `service-account.json` file that contains the configurations needed to access the live database. This file should be placed in the `backend/functions` folder and should NOT be shared publicly.
 
 # Running Locally
 
