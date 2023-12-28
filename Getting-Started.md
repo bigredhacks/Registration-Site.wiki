@@ -21,8 +21,8 @@ You can run the Next.js development server using either of the following command
 # From the root directory
 $ npm run emulate:frontend
 
-# From /backend/functions
-$ npm run emulate
+# From /frontend
+$ npm run dev
 ```
 
 You can run the local firebase emulators for the backend using either of the following commands:
@@ -30,6 +30,6 @@ You can run the local firebase emulators for the backend using either of the fol
 # From the root directory
 $ npm run emulate:backend
 
-# From /frontend
-$ npm run dev
+# From /backend/functions
+$ npm run emulate
 ```
