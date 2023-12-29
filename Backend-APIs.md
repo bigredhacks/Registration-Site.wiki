@@ -13,7 +13,7 @@ The backend endpoints for the BRH registration site use the REST API best practi
 - Generally, the GET endpoint of a resource should support query parameters that allow a client to narrow down the information they are looking for.
     - <ins>Ex:</ins> when calling the GET method on the `/students` endpoint, you should be able to filter by students with particular emails, graduation years, dietary restrictions, etc. (`/students?email=<email>&year=<grad year>&allergies=<allergies>`)
 - If an endpoint acts on a specific instance of a resource (e.g. a student with a particular email), then the endpoint name should be `<resource>/:id`, where `:id` is a unique identifier for that resource. The main uses of this type of endpoint will be for updating (PUT) and deleting (DELETE) an instance of a resource.
-    - You should call the `students/:email` endpoint to delete the student with email `:email` since a student's email should uniquely identify that student
+    - You should call the `students/:email` endpoint with the DELETE method to delete the student with email `:email` since a student's email uniquely identifies them
 
 ### Error Handling
 - If an error occurs, return a [standard error code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#client_error_responses) and `{error: <helpful error message>}` as the body of the response
