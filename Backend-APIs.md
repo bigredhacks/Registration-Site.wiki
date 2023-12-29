@@ -1,6 +1,6 @@
 # API Guidelines
 
-The backend endpoints for the BRH registration site uses the REST API best practices found [here](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/). The general gist of the guidelines are as follows:
+The backend endpoints for the BRH registration site use the REST API best practices found [here](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/). The general gist of the guidelines are as follows:
 
 ### Data
 - The API should (almost) always accept and return JSON data. There are some exceptions such as submitting forms, but this should hold for the vast majority of cases.
