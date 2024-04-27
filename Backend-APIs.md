@@ -73,4 +73,6 @@ interface adminSettings {
 ```
 
 `GET /adminSettings `
+
 Returns JSON file with adminSettings data (hackathonDate, signupDate, acceptedText, waitlistText, confirmationText)
+
