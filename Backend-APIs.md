@@ -25,11 +25,10 @@ The backend endpoints for the BRH registration site use the REST API best practi
 
 Note: All requests will be JSON `x-www-form-urlencoded`
 
-`POST /students`
+`POST /students/:email`
 
 ```
 interface student {
-  email: string;
   firstName: string;
   lastName: string;
   gradYear: number;
