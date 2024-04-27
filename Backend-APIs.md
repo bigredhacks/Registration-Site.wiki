@@ -23,6 +23,39 @@ The backend endpoints for the BRH registration site use the REST API best practi
 
 ### Students
 
+Note: All requests will be JSON `x-www-form-urlencoded`
+
+`POST /students`
+
+```
+interface student {
+  email: string;
+  firstName: string;
+  lastName: string;
+  gradYear: number;
+  netid: string;
+  allergies?: string;
+}
+```
+
+`PUT /students/:email`
+
+```
+firstName?: string;
+lastName?: string;
+gradYear?: number;
+netid?: string;
+allergies?: string;
+```
+
+`GET /students/:email`
+
+When no email is specified, gets all students in the database. When an email is specified, returns a list of `student`s
+
+`DELETE /student/:email`
+
+Deletes a student with the specified `email`
+
 ### Teams
 
 ### Admin
