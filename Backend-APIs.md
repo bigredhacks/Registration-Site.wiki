@@ -60,3 +60,17 @@ Deletes a student with the specified `email`
 ### Teams
 
 ### Admin
+`POST /adminSettings`
+
+```
+interface adminSettings {
+  hackathonDate: string;
+  signupDate: string;
+  acceptedText: string;
+  waitlistText: string;
+  confirmationText: string;
+}
+```
+
+`GET /adminSettings `
+Returns JSON file with adminSettings data (hackathonDate, signupDate, acceptedText, waitlistText, confirmationText)
