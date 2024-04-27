@@ -33,6 +33,7 @@ interface student {
   lastName: string;
   gradYear: number;
   netid: string;
+  school: string;
   allergies?: string;
 }
 ```
@@ -44,6 +45,7 @@ firstName?: string;
 lastName?: string;
 gradYear?: number;
 netid?: string;
+school?: string;
 allergies?: string;
 ```
 
