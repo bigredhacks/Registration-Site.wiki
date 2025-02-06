@@ -76,3 +76,155 @@ interface adminSettings {
 
 Returns JSON file with adminSettings data (hackathonDate, signupDate, acceptedText, waitlistText, confirmationText)
 
+# Form Editor API
+
+## JSON Layouts
+
+### General Form-Layout JSON Format
+```
+{
+  "_id": ObjectId, // MongoDB object id
+  "name": string, // full name of form
+  "nameShort": string // shortened name of form
+  "status": enum // form status (open or closed)
+  "description": string // description of form
+  "formQuestions": FormQuestion[] // each form has a list of fields for the form questions
+}
+```
+
+### Form Question JSON Format
+```
+{
+  "_id": string // (Backend generated id (counter, MongoDB id, tbd))
+  "name": string // field name
+  "required": boolean // Whether question is required for form
+  "type": enum // Question type (eg short text, long text, dropdown, etc.)
+  "defaultValue"?: // (Optional) Default value for selection fields (dropdown, checkboxes)
+  "options"? : string[] // (Optional) Options for selection fields
+  "minLength"? : number // (Optional) Minimum length for text fields
+  "maxLength"? : number // (Optional) Maximum length for text fields
+}
+```
+
+## Endpoints
+
+`GET: /layouts/:id`
+
+When no `id` is specified, returns list of all form layouts. When `id` is specified, returns form layout with `id`.
+
+If successful, returns `200 OK`. 
+
+If `id` not found, returns `404 Not Found`
+
+```
+// GET: /layouts/
+// Example response
+[
+  {
+    "_id": "65fa7c123abc"
+    "name": "Team Sign Up Form"
+     ...
+  },
+  {
+    "_id": "65fa7c123abd"
+    "name": "Shirt Size Form"
+  },
+  ...
+]
+```
+
+```
+// GET: /layouts/:id
+// Example response
+{
+  "_id": "65fa7c123abc" // MongoDB id of queried form
+  "name": "Team Sign Up Form"
+  ...
+}
+```
+
+`POST: /layouts/`
+
+Creates a new form with the specified layout
+
+If successful, returns `201 Created`
+
+If request body does not match specification (missing fields), returns `400 Bad Request`
+
+```
+// POST: /layouts/
+// Request body
+{
+  "name": string, // full name of form
+  "nameShort": string // shortened name of form
+  "status": enum // form status (open or closed)
+  "description": string // description of form
+  "dueDate": Date // due date of the form
+  "gracePeriod": number // grace period for after due date
+  "lateDueDate"?: Date // (Optional) late due to of the form (nullable)
+  "formQuestions": FormQuestion[] // each form has a list of fields for the form questions
+}
+```
+
+```
+// POST: /layouts/
+// Example response
+{
+  "_id": "65fa7c123abc" // MongoDB generated ID of newly created form
+  "name": "Team Sign Up Form"
+  ...
+}
+```
+
+`PUT: /layouts/:id`
+
+Updates the fields of form with `id` based on the request body. Fields in request body must be fields in stored in the form. Returns JSON of updated form.
+
+If successful, returns `200 OK` 
+
+If `id` not found, returns `404 Not Found`
+
+```
+// PUT: /layouts/:id 
+// Request Body
+{
+  "name"?: string, // full name of form
+  "nameShort"?: string // shortened name of form
+  "status"?: enum // form status (open or closed)
+  "description"?: string // description of form
+  "dueDate"?: Date // due date of the form
+  "gracePeriod"?: number // grace period for after due date
+  "lateDueDate"?: Date // (Optional) late due to of the form (nullable)
+  "formQuestions"?: FormQuestion[] // each form has a list of fields for the form questions
+}
+```
+
+```
+// PUT: /layouts/:id 
+// Example response
+{
+  "_id": "65fa7c123abc" // MongoDB ID of queried form
+  "name": "Team Sign Up Form"
+  ...
+}
+```
+
+`DELETE: /layouts/:id`
+
+Deletes the form layout with the specified `id`. Returns JSON of deleted form.
+
+If successful, returns `200 OK`
+
+If `id` not found, returns `404 Not Found`
+
+```
+// DELETE: /layouts/:id
+// Example response
+{
+  "_id": "65fa7c123abc" // MongoDB ID of queried form
+  "name": "Team Sign Up Form"
+  ...
+}
+```
+
+
