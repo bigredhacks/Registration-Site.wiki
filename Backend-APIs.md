@@ -84,8 +84,7 @@ Returns JSON file with adminSettings data (hackathonDate, signupDate, acceptedTe
 ```
 {
   "_id": ObjectId, // MongoDB object id
-  "name": string, // full name of form
-  "nameShort": string // shortened name of form
+  "title": string, // title of form
   "status": enum // form status (open or closed)
   "description": string // description of form
   "formQuestions": FormQuestion[] // each form has a list of fields for the form questions
@@ -122,12 +121,12 @@ If `id` not found, returns `404 Not Found`
 [
   {
     "_id": "65fa7c123abc"
-    "name": "Team Sign Up Form"
+    "title": "Team Sign Up Form"
      ...
   },
   {
     "_id": "65fa7c123abd"
-    "name": "Shirt Size Form"
+    "title": "Shirt Size Form"
   },
   ...
 ]
@@ -138,7 +137,7 @@ If `id` not found, returns `404 Not Found`
 // Example response
 {
   "_id": "65fa7c123abc" // MongoDB id of queried form
-  "name": "Team Sign Up Form"
+  "title": "Team Sign Up Form"
   ...
 }
 ```
@@ -155,8 +154,7 @@ If request body does not match specification (missing fields), returns `400 Bad 
 // POST: /layouts/
 // Request body
 {
-  "name": string, // full name of form
-  "nameShort": string // shortened name of form
+  "title": string, // title of form
   "status": enum // form status (open or closed)
   "description": string // description of form
   "dueDate": Date // due date of the form
@@ -171,7 +169,7 @@ If request body does not match specification (missing fields), returns `400 Bad 
 // Example response
 {
   "_id": "65fa7c123abc" // MongoDB generated ID of newly created form
-  "name": "Team Sign Up Form"
+  "title": "Team Sign Up Form"
   ...
 }
 ```
@@ -188,8 +186,7 @@ If `id` not found, returns `404 Not Found`
 // PUT: /layouts/:id 
 // Request Body
 {
-  "name"?: string, // full name of form
-  "nameShort"?: string // shortened name of form
+  "title": string // title of form
   "status"?: enum // form status (open or closed)
   "description"?: string // description of form
   "dueDate"?: Date // due date of the form
@@ -204,7 +201,7 @@ If `id` not found, returns `404 Not Found`
 // Example response
 {
   "_id": "65fa7c123abc" // MongoDB ID of queried form
-  "name": "Team Sign Up Form"
+  "title": "Team Sign Up Form"
   ...
 }
 ```
@@ -222,7 +219,7 @@ If `id` not found, returns `404 Not Found`
 // Example response
 {
   "_id": "65fa7c123abc" // MongoDB ID of queried form
-  "name": "Team Sign Up Form"
+  "title": "Team Sign Up Form"
   ...
 }
 ```
