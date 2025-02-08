@@ -87,6 +87,7 @@ Returns JSON file with adminSettings data (hackathonDate, signupDate, acceptedTe
   "title": string, // title of form
   "status": enum // form status (open or closed)
   "description": string // description of form
+  "dueDate": Date // due date of the form
   "formQuestions": FormQuestion[] // each form has a list of fields for the form questions
 }
 ```
@@ -158,8 +159,6 @@ If request body does not match specification (missing fields), returns `400 Bad 
   "status": enum // form status (open or closed)
   "description": string // description of form
   "dueDate": Date // due date of the form
-  "gracePeriod": number // grace period for after due date
-  "lateDueDate"?: Date // (Optional) late due to of the form (nullable)
   "formQuestions": FormQuestion[] // each form has a list of fields for the form questions
 }
 ```
@@ -186,12 +185,10 @@ If `id` not found, returns `404 Not Found`
 // PUT: /layouts/:id 
 // Request Body
 {
-  "title": string // title of form
+  "title"?: string // title of form
   "status"?: enum // form status (open or closed)
   "description"?: string // description of form
   "dueDate"?: Date // due date of the form
-  "gracePeriod"?: number // grace period for after due date
-  "lateDueDate"?: Date // (Optional) late due to of the form (nullable)
   "formQuestions"?: FormQuestion[] // each form has a list of fields for the form questions
 }
 ```
